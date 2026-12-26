@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Lista de invitados</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="img/icono.png">
+<style>
+@font-face{font-family:"Great Vibes";src:url(fonts/great-vibes.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:400;src:url(fonts/playfair-400.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:600;src:url(fonts/playfair-600.woff2) format("woff2")}
+:root{color-scheme:light;--fuerte:#a23a4b;--vino:#6d2433;--hilo:#c99b4a}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fdf8f6;color:var(--vino);font:400 17px/1.5 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
+header{background:var(--fuerte);color:#fff3ef;text-align:center;padding:44px 16px 36px}
+h1{font:400 clamp(44px,12vw,64px)/1 "Great Vibes",cursive;margin:0}
+.tot{display:flex;justify-content:center;gap:clamp(24px,9vw,64px);margin-top:22px}.tot b{display:block;font-size:44px;line-height:1.1;font-weight:400}.tot div:first-child b{font-size:76px;line-height:.9}.tot div{align-self:end;font-size:16px}
+main{max-width:640px;margin:auto;padding:36px 16px 80px}
+h2{font-size:23px;line-height:1.25;color:var(--fuerte);margin:0 0 12px}
+ul{list-style:none;margin:0 0 44px;padding:0}li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ecd2d4}
+li span{flex:1;overflow-wrap:anywhere}li small{display:block;font-size:14px;color:#8c5560}li b{font-size:22px;font-weight:400}
+button,.wa{font:600 16px "Playfair Display",Georgia,serif;min-height:46px;border-radius:23px;padding:8px 20px;cursor:pointer;border:1.5px solid var(--hilo);background:#fffaf8;color:var(--fuerte);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.wa{background:var(--fuerte);border-color:var(--fuerte);color:#fff8f5}li button{min-height:44px;padding:4px 14px;font-size:14px;font-weight:400}
+label{display:block;margin-bottom:6px}input{width:100%;min-height:52px;border:1.5px solid #d9a9ae;border-radius:14px;padding:8px 16px;font:400 18px "Playfair Display",Georgia,serif;color:var(--vino);background:#fff}
+.caja{background:#f8dfe0;border-radius:20px;padding:24px 20px}.liga{overflow-wrap:anywhere;margin:14px 0;font-size:16px}.fila{display:flex;flex-wrap:wrap;gap:10px}
+:focus-visible{outline:3px solid var(--vino);outline-offset:3px}#aviso{text-align:center;font-size:19px}
+</style>
+</head>
+<body>
+<header><h1>Los del secreto</h1><div class="tot" id="tot" hidden><div><b id="t1">0</b>personas van</div><div><b id="t2">0</b>respuestas</div><div><b id="t3">0</b>no pueden</div></div></header>
+<main>
+  <p id="aviso" role="status">Cargando la lista…</p>
+  <div id="todo" hidden>
+    <h2>Confirmados</h2><ul id="si"></ul>
+    <div id="bloqueNo" hidden><h2>No pueden ir</h2><ul id="no"></ul></div>
+    <div class="caja"><h2>Invitar con link personal</h2><label for="inv">Nombre del invitado</label><input id="inv" maxlength="40" autocomplete="off" placeholder="Tía Rosa"><p class="liga" id="liga"></p><div class="fila"><a class="wa" id="wa" target="_blank" rel="noopener">Mandar por WhatsApp</a><button id="copia" type="button">Copiar link</button></div></div>
+  </div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),API='https://chkkjwusjlwzrqygvolm.supabase.co/rest/v1/rpc/',LLAVE='sb_publishable_D3wP5_r_636oVxqAHuBEsQ_FACxRUEg',clave=decodeURIComponent(location.hash.slice(1)),BASE='https://elemnt9999.github.io/shhh/';
+const rpc=async(f,b)=>{const r=await fetch(API+f,{method:'POST',headers:{apikey:LLAVE,'Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw Object.assign(new Error(r.status),{codigo:(await r.json().catch(()=>({}))).code});return r.status===204?null:r.json()};
+const fila=x=>{const li=document.createElement('li'),s=document.createElement('span'),m=document.createElement('small');s.textContent=x.nombre;m.textContent=new Date(x.cambiado).toLocaleString('es-MX',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});s.append(m);li.append(s);if(x.asiste){const b=document.createElement('b');b.textContent=x.personas;b.title='personas';li.append(b)}
+const q=document.createElement('button');q.type='button';q.textContent='Quitar';q.setAttribute('aria-label','Quitar a '+x.nombre);let listo=0;q.onclick=async()=>{if(!listo){listo=1;q.textContent='¿Seguro?';setTimeout(()=>{listo=0;q.textContent='Quitar'},3500);return}q.disabled=true;try{await rpc('shower_quitar',{p_clave:clave,p_id:x.id});carga()}catch{q.disabled=false;q.textContent='No se pudo'}};li.append(q);return li};
+async function carga(){if(!clave){$('aviso').textContent='A este link le falta su clave. Ábrelo completo, tal como te lo mandaron.';return}
+try{const d=await rpc('shower_lista',{p_clave:clave}),si=d.filter(x=>x.asiste),no=d.filter(x=>!x.asiste);$('t1').textContent=si.reduce((a,x)=>a+x.personas,0);$('t2').textContent=d.length;$('t3').textContent=no.length;$('si').replaceChildren(...si.map(fila));$('no').replaceChildren(...no.map(fila));$('bloqueNo').hidden=!no.length;$('tot').hidden=$('todo').hidden=false;$('aviso').hidden=!!si.length;$('aviso').textContent='Todavía nadie ha confirmado.'}
+catch(e){if($('todo').hidden)$('aviso').textContent=e.codigo==='28000'?'La clave de este link no es correcta.':'No se pudo cargar la lista. Revisa tu internet y vuelve a abrirla.'}}
+const arma=()=>{const n=$('inv').value.replace(/[^\p{L}\p{M}\s'.]/gu,'').trim().replace(/\s+/g,' ').normalize('NFC'),u=BASE+(n?'?'+n.replace(/ /g,'-'):'');$('liga').textContent=u;$('wa').href='https://wa.me/?text='+encodeURIComponent(`¡Shhh! ${n?n+', tienes':'Tienes'} una invitación secreta. Ábrela a solas:\n${u}`);return u};
+$('inv').addEventListener('input',arma);arma();$('copia').onclick=async()=>{try{await navigator.clipboard.writeText(arma());$('copia').textContent='Copiado'}catch{$('copia').textContent='Cópialo a mano'}setTimeout(()=>$('copia').textContent='Copiar link',2000)};
+carga();setInterval(()=>{if(!document.hidden)carga()},30000);
+}
+</script>
+</body>
+</html>
