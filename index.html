@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>¡Shhh! Invitación secreta</title>
-<meta name="claude:search" content="Invitación digital animada para un baby shower sorpresa. Se abre tocando un moño de satín que se desata. Adentro, un osito vuela en globo hasta la fecha, un reloj cucú saca a la cigüeña a la hora de la fiesta y una canasta sube a la torre hasta el piso del salón. Incluye cuenta regresiva y registro para confirmar asistencia prometiendo guardar el secreto. También: invitación web, tarjeta de baby shower de niña, RSVP.">
+<title>Shhh! Secret invitation</title>
+<meta name="claude:search" content="Animated bilingual (English and Spanish) invitation to a surprise baby shower. A satin bow unties to open it; inside, a teddy bear flies a balloon to the date, a cuckoo clock sends out a stork at party time and a basket climbs a tower to the party floor. It has a countdown and an RSVP form where promising to keep the secret confirms attendance. Also: invitación web, baby shower de niña, RSVP page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f3cdd2">
-<meta property="og:type" content="website"><meta property="og:title" content="¡Shhh! Tienes una invitación secreta"><meta property="og:description" content="Ábrela a solas."><meta property="og:url" content="https://elemnt9999.github.io/shhh/"><meta property="og:image" content="https://elemnt9999.github.io/shhh/portada.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="es_MX"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="Shhh! You have a secret invitation"><meta property="og:description" content="Open it when you're alone."><meta property="og:url" content="https://elemnt9999.github.io/shhh/"><meta property="og:image" content="https://elemnt9999.github.io/shhh/portada.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icono.png">
-<script>document.documentElement.className='cubierta cerrada'</script>
+<script>{const r=document.documentElement;r.className='cubierta cerrada';let g;try{g=localStorage.getItem('idioma')}catch{}r.lang=g||(location.search.slice(1).split('&').includes('es')?'es':'en')}</script>
 <style>
 @font-face{font-family:"Great Vibes";src:url(fonts/great-vibes.woff2) format("woff2");font-display:block}
 @font-face{font-family:"Playfair Display";font-weight:400;src:url(fonts/playfair-400.woff2) format("woff2");font-display:swap}
@@ -19,6 +19,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--papel);color:var(--vino);font:400 18px/1.5 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums;overflow-x:clip}
 h1,h2,p{margin:0}img{display:block;max-width:none}
+html[lang=en] [lang=es],html[lang=es] [lang=en]{display:none!important}
 .man{font-family:"Great Vibes","Segoe Script",cursive;font-weight:400;line-height:.95;color:var(--fuerte)}
 .w{padding:.28em .32em;margin:-.28em -.32em;-webkit-mask-image:linear-gradient(105deg,#000 calc(var(--p) - 12%),#0000 var(--p));mask-image:linear-gradient(105deg,#000 calc(var(--p) - 12%),#0000 var(--p));transition:--p var(--t,1.5s) cubic-bezier(.45,.1,.4,1) var(--d,0s)}
 .cerrada .hero .w,.espera .w{--p:0%;transition:none}
@@ -55,13 +56,18 @@ a,button{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--vino)
 #abrir .sombra{filter:none;opacity:.5}
 .cubierta #late{animation:late 2.6s ease-in-out infinite;transform-origin:47.6% 24.2%;position:absolute;inset:0;display:block}
 @keyframes late{0%,56%,100%{transform:scale(1)}66%{transform:scale(1.035)}76%{transform:scale(1)}84%{transform:scale(1.02)}}
+.idiomas{position:absolute;z-index:3;top:max(32px,calc(env(safe-area-inset-top) + 12px));right:32px;display:flex;padding:3px;border-radius:25px;background:#fffaf8;border:1.5px solid #b98a3c;transition:opacity .25s}
+.idiomas button{min-height:44px;padding:4px 15px;border:0;border-radius:22px;background:none;color:var(--fuerte);font-weight:600;font-size:16px;cursor:pointer}
+html[lang=en] [data-idioma=en],html[lang=es] [data-idioma=es]{background:var(--fuerte);color:#fff8f5}
+.abriendo .idiomas{opacity:0;pointer-events:none}
 @media (min-width:800px){.cara .f1{width:min(30vw,480px)}.cara .f2{width:min(27vw,440px)}}
 </style>
 <div id="cover">
-  <div class="hoja i"><div class="cara"><img class="f1" src="img/flores.webp" alt=""><img class="f2" src="img/rosa.webp" alt=""><div class="t"><p class="man">¡Shhh!</p><p class="s"><span class="quien"></span>Es una sorpresa</p></div><p class="g">Pon tu dedo<br>en el moño</p></div></div>
-  <div class="hoja d" aria-hidden="true"><div class="cara"><img class="f1" src="img/flores.webp" alt=""><img class="f2" src="img/rosa.webp" alt=""><div class="t"><p class="man">¡Shhh!</p><p class="s"><span class="quien"></span>Es una sorpresa</p></div><p class="g">Pon tu dedo<br>en el moño</p></div></div>
+  <div class="hoja i"><div class="cara"><img class="f1" src="img/flores.webp" alt=""><img class="f2" src="img/rosa.webp" alt=""><div class="t"><p class="man"><span lang="en">Shhh!</span><span lang="es">¡Shhh!</span></p><p class="s"><span class="quien"></span><span lang="en">It's a surprise</span><span lang="es">Es una sorpresa</span></p></div><p class="g"><span lang="en">Put your finger<br>on the bow</span><span lang="es">Pon tu dedo<br>en el moño</span></p></div></div>
+  <div class="hoja d" aria-hidden="true"><div class="cara"><img class="f1" src="img/flores.webp" alt=""><img class="f2" src="img/rosa.webp" alt=""><div class="t"><p class="man"><span lang="en">Shhh!</span><span lang="es">¡Shhh!</span></p><p class="s"><span class="quien"></span><span lang="en">It's a surprise</span><span lang="es">Es una sorpresa</span></p></div><p class="g"><span lang="en">Put your finger<br>on the bow</span><span lang="es">Pon tu dedo<br>en el moño</span></p></div></div>
   <i class="liston i"></i><i class="liston d"></i>
-  <button id="abrir" aria-label="Desatar el moño y abrir la invitación"><span id="late">
+  <div class="idiomas" role="group" aria-label="Language / Idioma"><button type="button" data-idioma="en">English</button><button type="button" data-idioma="es">Español</button></div>
+  <button id="abrir" data-a="abrir"><span id="late">
     <img id="ci" src="img/mono-cola-i.webp" alt=""><img id="cd" src="img/mono-cola-d.webp" alt="">
     <img id="li" src="img/mono-lazo-i.webp" alt=""><img id="ld" src="img/mono-lazo-d.webp" alt=""><img id="nu" src="img/mono-nudo.webp" alt="">
   </span></button>
@@ -82,7 +88,7 @@ a,button{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--vino)
 @keyframes flota{from{transform:translateY(-1.5%) rotate(-1.6deg)}to{transform:translateY(1.8%) rotate(1.8deg)}}
 .hero .c{position:relative;z-index:2;max-width:940px}
 .mancha{position:absolute;z-index:-1;left:50%;top:-8%;width:118%;height:74%;transform:translateX(-50%)}
-.hero h1{font-weight:400}.hero h1 span{display:block}
+.hero h1{font-weight:400}.hero h1 span{display:block}.hero .so[lang=en]{margin-bottom:-.02em}
 .bs{font-size:clamp(84px,27.5vw,134px);line-height:.8;background:linear-gradient(176deg,#b98436 8%,#b04556 34%,#a23a4b 66%,#b98436 98%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .bs+.bs{margin-top:-.16em}
 .hero .so{font-size:clamp(46px,14vw,74px);color:var(--oro);margin-top:.02em}
@@ -99,12 +105,13 @@ a,button{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--vino)
   </div>
   <div class="c">
     <img class="mancha" src="img/mancha.webp" alt="">
-    <h1><span class="man bs w" style="--d:.5s">Baby</span> <span class="man bs w" style="--d:1.3s">Shower</span>
-    <span class="man so w" style="--d:2.3s;--t:1.2s">Sorpresa</span>
-    <span class="pa sube" style="--d:3.1s">para</span>
+    <h1><span class="man so w" lang="en" style="--d:.4s;--t:1.1s">Surprise</span>
+    <span class="man bs w" style="--d:.8s">Baby</span> <span class="man bs w" style="--d:1.5s">Shower</span>
+    <span class="man so w" lang="es" style="--d:2.4s;--t:1.2s">Sorpresa</span>
+    <span class="pa sube" style="--d:3.1s"><span lang="en">for</span><span lang="es">para</span></span>
     <span class="man ev w" style="--d:3.4s;--t:2s">Evelyn Valentina</span></h1>
   </div>
-  <img class="za" src="img/zapatitos.webp" alt="Zapatitos de bebé rosas con moños, junto a una rosa">
+  <img class="za" src="img/zapatitos.webp" data-a="zapatitos" alt="">
   <img class="ro" src="img/rosa.webp" alt="">
 </section>
 
@@ -120,9 +127,9 @@ a,button{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--vino)
 </style>
 <section class="nina" data-ver>
   <svg class="cuerda" viewBox="0 0 1400 230" aria-hidden="true"><g id="banderines"></g><path d="M0 14Q700 170 1400 14" fill="none" stroke="#b98a3c" stroke-width="2.5"/></svg>
-  <button class="ropa" id="ropa" aria-label="Mecer la ropita" style="--gx:50%"><img src="img/ropita.webp" alt="Ropita de bebé blanca con moño rosa, colgada en su gancho"></button>
-  <h2 class="man"><span class="w" style="display:inline-block">¡Es una niña!</span></h2>
-  <p class="se sube" style="--d:.9s">Se llamará</p>
+  <button class="ropa" id="ropa" data-a="mecer" style="--gx:50%"><img src="img/ropita.webp" data-a="ropita" alt=""></button>
+  <h2 class="man"><span class="w" style="display:inline-block"><span lang="en">It's a girl!</span><span lang="es">¡Es una niña!</span></span></h2>
+  <p class="se sube" style="--d:.9s"><span lang="en">Her name will be</span><span lang="es">Se llamará</span></p>
   <p class="man mi"><span class="w" style="display:inline-block;--d:1.2s;--t:2.2s">Michelle Valentina</span></p>
 </section>
 
@@ -174,11 +181,11 @@ a,button{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--vino)
   <div aria-hidden="true"><img class="nube" src="img/nube-1.webp" alt="" style="--w:190px;--y:5%;--t:64s;--r:-20s"><img class="nube" src="img/nube-2.webp" alt="" style="--w:130px;--y:21%;--t:86s;--r:-60s;--o:.8"><img class="nube" src="img/nube-3.webp" alt="" style="--w:230px;--y:38%;--t:72s;--r:-44s"><img class="nube" src="img/nube-1.webp" alt="" style="--w:140px;--y:57%;--t:94s;--r:-12s;--o:.8"><img class="nube" src="img/nube-2.webp" alt="" style="--w:210px;--y:76%;--t:70s;--r:-50s"></div>
   <div class="tres">
     <div class="col" data-ver id="fecha">
-      <div class="globo"><div><img src="img/globo-oso.webp" alt="Osito en un globo aerostático con flores"><p class="med">Sábado<b id="n30">30</b>de enero<br>de 2027</p></div></div>
-      <div class="pie"><a class="boton" id="cal" href="evento.ics">Agregar a mi calendario</a></div>
+      <div class="globo"><div><img src="img/globo-oso.webp" data-a="globo" alt=""><p class="med"><span lang="en">Saturday<br>January</span><span lang="es">Sábado</span><b id="n30">30</b><span lang="en">2027</span><span lang="es">de enero<br>de 2027</span></p></div></div>
+      <div class="pie"><a class="boton" id="cal" href="evento.ics"><span lang="en">Add to my calendar</span><span lang="es">Agregar a mi calendario</span></a></div>
     </div>
     <div class="col" data-ver id="hora">
-      <button class="cucu" id="cucu" aria-label="Reloj cucú: a las 4:00 sale la cigüeña. Toca para verla otra vez">
+      <button class="cucu" id="cucu" data-a="cucu">
         <img class="pesa z" src="img/pesa-zapatito.webp" alt=""><img class="pesa c" src="img/pesa-chupon.webp" alt=""><img class="pend" src="img/pendulo.webp" alt="">
         <img class="casa" src="img/casita.webp" alt="">
         <svg class="cara-r" viewBox="0 0 200 200" aria-hidden="true"><g id="marcas"></g>
@@ -190,11 +197,11 @@ a,button{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--vino)
       <div class="pie"><p class="g1">4:00 pm</p></div>
     </div>
     <div class="col" data-ver id="lugar">
-      <div class="torre"><img src="img/torre.webp" alt="Torre de cuento de cuatro pisos con la fiesta en el piso 4"><span class="luz" style="top:80.8%;--d:.6s"></span><span class="luz" style="top:62.2%;--d:1.5s"></span><span class="luz" style="top:43.7%;--d:2.4s"></span><span class="luz p" style="--d:3.3s"></span>
+      <div class="torre"><img src="img/torre.webp" data-a="torre" alt=""><span class="luz" style="top:80.8%;--d:.6s"></span><span class="luz" style="top:62.2%;--d:1.5s"></span><span class="luz" style="top:43.7%;--d:2.4s"></span><span class="luz p" style="--d:3.3s"></span>
         <div class="lift"><img src="img/canasta.webp" alt=""></div>
         <div class="pisos" aria-hidden="true"><i style="top:86%">1</i><i style="top:67.5%">2</i><i style="top:49%">3</i><i class="fin" style="top:31%;--d:3.7s">4</i></div></div>
       <div class="pie" style="margin-top:22px"><p class="g1">45A Railroad Street</p><p class="g2">Floor 4 - Party Room<br>Brampton, Ontario L6X 1G4</p>
-      <a class="boton" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=45A%20Railroad%20Street%2C%20Brampton%2C%20Ontario%20L6X%201G4">Cómo llegar</a></div>
+      <a class="boton" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=45A%20Railroad%20Street%2C%20Brampton%2C%20Ontario%20L6X%201G4"><span lang="en">Get directions</span><span lang="es">Cómo llegar</span></a></div>
     </div>
   </div>
 </section>
@@ -227,37 +234,37 @@ a,button{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--vino)
 [hidden]{display:none!important}
 </style>
 <section class="secreto" id="secreto" data-ver>
-  <h2 class="man"><span class="w" style="display:inline-block" id="tituloSecreto">Guarda el secreto</span></h2>
-  <p id="textoSecreto">Evelyn no sabe nada. Ayúdanos a que siga así:</p>
-  <div class="cuenta" id="cuenta" role="timer" aria-live="off"><div class="dd"><b id="cd-d">–</b><span id="cd-dt">días</span></div><div><b id="cd-h">–</b>horas</div><div><b id="cd-m">–</b>min</div><div><b id="cd-s">–</b>seg</div></div>
+  <h2 class="man"><span class="w" style="display:inline-block" id="tituloSecreto"><span lang="en">Keep the secret</span><span lang="es">Guarda el secreto</span></span></h2>
+  <p id="textoSecreto"><span lang="en">Evelyn has no idea. Help us keep it that way:</span><span lang="es">Evelyn no sabe nada. Ayúdanos a que siga así:</span></p>
+  <div class="cuenta" id="cuenta" role="timer" aria-live="off"><div class="dd"><b id="cd-d">–</b><span id="cd-dt">days</span></div><div><b id="cd-h">–</b><span lang="en">hours</span><span lang="es">horas</span></div><div><b id="cd-m">–</b>min</div><div><b id="cd-s">–</b><span lang="en">sec</span><span lang="es">seg</span></div></div>
   <div class="candado" aria-hidden="true"><img class="ar" src="img/arco.webp" alt=""><img class="cu" src="img/candado.webp" alt=""></div>
   <div class="libro">
     <form id="registro" novalidate>
-      <h3>Al prometer que guardas el secreto, confirmas tu asistencia</h3>
-      <label for="nombre">Tu nombre y apellido</label>
+      <h3><span lang="en">By promising to keep the secret, you confirm you're coming</span><span lang="es">Al prometer que guardas el secreto, confirmas tu asistencia</span></h3>
+      <label for="nombre"><span lang="en">Your first and last name</span><span lang="es">Tu nombre y apellido</span></label>
       <input id="nombre" name="nombre" autocomplete="name" maxlength="60" required>
-      <div class="van" role="group" aria-label="Cuántas personas van"><p>¿Cuántos van,<br>contándote a ti?</p><span><button type="button" id="menos" aria-label="Una persona menos">–</button><output id="personas">1</output><button type="button" id="mas" aria-label="Una persona más">+</button></span></div>
-      <button class="boton" id="prometo">Lo prometo y sí voy</button>
-      <button class="liga" type="button" id="noVoy">No puedo ir, pero guardo el secreto</button>
+      <div class="van" role="group" aria-labelledby="cuantos"><p id="cuantos"><span lang="en">How many,<br>including you?</span><span lang="es">¿Cuántos van,<br>contándote a ti?</span></p><span><button type="button" id="menos" data-a="menos">–</button><output id="personas">1</output><button type="button" id="mas" data-a="mas">+</button></span></div>
+      <button class="boton" id="prometo"><span lang="en">I promise, and I'll be there</span><span lang="es">Lo prometo y sí voy</span></button>
+      <button class="liga" type="button" id="noVoy"><span lang="en">I can't make it, but I'll keep the secret</span><span lang="es">No puedo ir, pero guardo el secreto</span></button>
       <p class="falla" id="falla" role="alert"></p>
-      <p class="nota">Tu respuesta solo la ven los organizadores.</p>
+      <p class="nota"><span lang="en">Only the hosts can see your reply.</span><span lang="es">Tu respuesta solo la ven los organizadores.</span></p>
     </form>
-    <div id="hecho" hidden tabindex="-1"><p class="man" id="hechoT"></p><p id="hechoP"></p><button class="liga" type="button" id="cambia">Cambiar mi respuesta</button></div>
+    <div id="hecho" hidden tabindex="-1"><p class="man" id="hechoT"></p><p id="hechoP"></p><button class="liga" type="button" id="cambia"><span lang="en">Change my answer</span><span lang="es">Cambiar mi respuesta</span></button></div>
   </div>
 </section>
 
 <!-- 5. FIRMA -->
 <style>
 .firma{--e:min(100vw,560px);position:relative;overflow:hidden;text-align:center;padding:clamp(64px,9vw,110px) 20px calc(var(--e) + 98px);background:var(--papel)}
-.firma .co{font-size:20px}.firma .man{font-size:clamp(42px,12.4vw,76px);line-height:1.08;margin-top:.15em}
+.firma .co{font-size:20px}.firma .man{font-size:clamp(38px,11.6vw,76px);line-height:1.08;margin-top:.15em}
 .firma img{position:absolute;left:0;bottom:78px;width:var(--e)}
 .firma::after{content:"";position:absolute;inset:auto 0 0;height:78px;background:#f3cdd2;border-top:1.5px solid var(--hilo)}
 @media (min-width:800px){.firma{--e:min(44vw,640px);padding:120px 32px 178px calc(var(--e) + 8px);min-height:calc(var(--e) + 110px);display:grid;align-content:center}}
 </style>
 <section class="firma" data-ver>
-  <p class="co sube">Con amor:</p>
-  <p class="man"><span class="w" style="display:inline-block;--d:.3s">Papá Michael,</span><br><span class="w" style="display:inline-block;--d:1s">Abuelita Carolina</span><br><span class="w" style="display:inline-block;--d:1.8s">y Familia Berea</span></p>
-  <img class="oso" src="img/oso.webp" alt="Osito de peluche con cubos que dicen Oh Baby, biberón y chupón">
+  <p class="co sube"><span lang="en">With love,</span><span lang="es">Con amor:</span></p>
+  <p class="man"><span class="w" style="display:inline-block;--d:.3s"><span lang="en">Daddy Michael,</span><span lang="es">Papá Michael,</span></span><br><span class="w" style="display:inline-block;--d:1s"><span lang="en">Grandma Carolina</span><span lang="es">Abuelita Carolina</span></span><br><span class="w" style="display:inline-block;--d:1.8s"><span lang="en">and the Berea Family</span><span lang="es">y Familia Berea</span></span></p>
+  <img class="oso" src="img/oso.webp" data-a="osito" alt="">
 </section>
 </main>
 
@@ -268,11 +275,15 @@ a,button{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--vino)
 .cubierta .barra{opacity:0;visibility:hidden}
 .escribe .barra{opacity:0;visibility:hidden;transition:none}
 .barra button{pointer-events:auto;min-height:46px;border-radius:23px;border:1.5px solid var(--hilo);background:#fffaf8;color:var(--fuerte);font-weight:600;font-size:16px;cursor:pointer;box-shadow:0 6px 16px -8px #6d243399}
-#viene{padding:0 20px}#musica{width:46px;padding:0;display:grid;place-items:center}#musica svg{width:22px}
+#viene{padding:0 20px}#otro{width:46px;padding:0;font-size:15px}#musica{width:46px;padding:0;display:grid;place-items:center}#musica svg{width:22px}
+@media (max-width:600px){.barra{gap:8px;bottom:max(10px,env(safe-area-inset-bottom))}.barra button{position:relative;min-height:34px;border-radius:17px;font-size:13px;border-width:1px;box-shadow:0 4px 10px -6px #6d243399}.barra button::after{content:"";position:absolute;inset:-6px -4px}#viene{padding:0 13px}#otro{width:34px;font-size:13px}#musica{width:34px}#musica svg{width:16px}
+.idiomas{top:max(30px,calc(env(safe-area-inset-top) + 10px));right:30px;padding:2px;border-width:1px}.idiomas button{position:relative;min-height:29px;padding:1px 10px;font-size:13px}.idiomas button::after{content:"";position:absolute;inset:-9px 0}
+.boton{min-height:42px;padding:7px 20px;font-size:15px}.libro .boton{width:auto;min-height:44px;padding:8px 26px;font-size:15.5px}.liga{font-size:15px}.van button{width:40px;height:40px;font-size:21px}
+.firma{padding-bottom:calc(var(--e) + 76px)}.firma img{bottom:56px}.firma::after{height:56px}}
 #musica .no{display:block}#musica[aria-pressed=true] .no{display:none}#musica[aria-pressed=true]{background:var(--fuerte);color:#fff3ef;border-color:var(--fuerte)}
 </style>
 <canvas id="petalos" aria-hidden="true"></canvas>
-<div class="barra"><button id="musica" aria-pressed="false" aria-label="Caja musical"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="no" d="M3 3l18 18"/></svg></button><button id="viene">¡Viene Evelyn!</button></div>
+<div class="barra"><button id="musica" aria-pressed="false" data-a="musica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="no" d="M3 3l18 18"/></svg></button><button id="viene"><span lang="en">Evelyn's coming!</span><span lang="es">¡Viene Evelyn!</span></button><button id="otro"><span lang="en">ES</span><span lang="es">EN</span></button></div>
 
 <script>
 {
@@ -284,13 +295,27 @@ $('marcas').innerHTML=Array.from({length:12},(_,k)=>{const n=k||12,r=k*Math.PI/6
 {const c=['#e59aa5','#fff8f5','#d9b06a'],o=[];for(let k=0,x=62;x<1400;x+=66,k++){if(x>590&&x<810)continue;const t=x/1400,y=2*t*(1-t)*170+((1-t)**2+t*t)*14,s=Math.atan((1-2*t)*312/1400)*57.3;
 o.push(`<g transform="translate(${x} ${y.toFixed(1)}) rotate(${s.toFixed(1)})"><path d="M-25 0H25L0 54z" fill="${c[k%3]}"/><path d="M4 0H25L0 54z" fill="#7d2c3a" opacity=".07"/><path d="M-25 0H25V6H-25z" fill="#7d2c3a" opacity=".1"/></g>`)}$('banderines').innerHTML=o.join('')}
 
+/* Idioma: el texto vive en el HTML en los dos idiomas; aquí solo lo que cambia por código */
+const TX={en:{titulo:'Shhh! Secret invitation',dia:'day',dias:'days',hecho:'Promised!',si:(n,p)=>`${n}, you're confirmed${p>1?` for ${p} people`:''}. Shhh!`,no:n=>`${n}, thanks for letting us know and for keeping the secret. Shhh!`,falta:'Please write your name to confirm.',red:"We couldn't save your reply. Check your internet and try again.",previa:'Preview: replies are only saved at the final link.',fin:'Surprise!',gracias:'Thank you for keeping the secret.',evento:'Shhh! Surprise',ics:'event.ics',
+abrir:'Untie the bow and open the invitation',zapatitos:'Pink baby booties with bows next to a rose',mecer:'Swing the baby outfit',ropita:'White baby outfit with a pink bow on its hanger',globo:'Teddy bear in a hot-air balloon with flowers',cucu:'Cuckoo clock: at 4:00 the stork comes out. Tap to see it again',torre:'Four-floor storybook tower with the party on floor 4',menos:'One person less',mas:'One more person',osito:'Teddy bear with blocks that say Oh Baby, a bottle and a pacifier',musica:'Music box'},
+es:{titulo:'¡Shhh! Invitación secreta',dia:'día',dias:'días',hecho:'¡Prometido!',si:(n,p)=>`${n}, tu asistencia está confirmada${p>1?` para ${p} personas`:''}. ¡Shhh!`,no:n=>`${n}, gracias por avisar y por guardar el secreto. ¡Shhh!`,falta:'Escribe tu nombre para confirmar.',red:'No se pudo guardar tu respuesta. Revisa tu internet e intenta de nuevo.',previa:'Vista previa: las respuestas solo se guardan en el link final.',fin:'¡Sorpresa!',gracias:'Gracias por guardar el secreto.',evento:'¡Shhh! Sorpresa',ics:'evento.ics',
+abrir:'Desatar el moño y abrir la invitación',zapatitos:'Zapatitos de bebé rosas con moños, junto a una rosa',mecer:'Mecer la ropita',ropita:'Ropita de bebé blanca con moño rosa, colgada en su gancho',globo:'Osito en un globo aerostático con flores',cucu:'Reloj cucú: a las 4:00 sale la cigüeña. Toca para verla otra vez',torre:'Torre de cuento de cuatro pisos con la fiesta en el piso 4',menos:'Una persona menos',mas:'Una persona más',osito:'Osito de peluche con cubos que dicen Oh Baby, biberón y chupón',musica:'Caja musical'}};
+const t=()=>TX[R.lang]||TX.en;
+function habla(g){R.lang=g;const x=t();document.title=x.titulo;document.querySelectorAll('[data-a]').forEach(e=>e.setAttribute(e.tagName==='IMG'?'alt':'aria-label',x[e.dataset.a]));document.querySelectorAll('[data-idioma]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.idioma===g));$('otro').setAttribute('aria-label',g==='en'?'Cambiar a español':'Switch to English');
+$('falla').textContent='';if(!/(github\.io|^localhost)$/.test(location.hostname))document.querySelector('.nota').textContent=x.previa;
+/* iPhone y Mac abren el .ics directo; en lo demás, Google Calendar */
+const c=$('cal');if(/iPhone|iPad|Macintosh/.test(navigator.userAgent))c.href=x.ics;else{c.target='_blank';c.rel='noopener';c.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.evento)+'&dates=20270130T160000/20270130T160000&ctz=America/Toronto&location='+encodeURIComponent('45A Railroad Street, Floor 4 - Party Room, Brampton, Ontario L6X 1G4')}
+pinta();cuenta()}
+const cambiaIdioma=g=>{try{localStorage.setItem('idioma',g)}catch{}habla(g)};
+document.querySelectorAll('[data-idioma]').forEach(b=>b.addEventListener('click',()=>cambiaIdioma(b.dataset.idioma)));$('otro').addEventListener('click',()=>cambiaIdioma(R.lang==='en'?'es':'en'));
+
 /* Portada */
 let estado='cerrada',vivas=[];
 const A=(e,k,o)=>{const a=e.animate(k,{fill:'both',easing:'ease-in-out',...o});vivas.push(a);return a},suelta=()=>{vivas.forEach(a=>a.cancel());vivas=[]};
 todo.inert=true;
 const fin=()=>{R.classList.remove('cubierta');estado='abierta';suelta()};
 function abrir(){
-  if(estado!=='cerrada')return;estado='abriendo';suelta();
+  if(estado!=='cerrada')return;estado='abriendo';suelta();cover.classList.add('abriendo');
   if(quieto){R.classList.remove('cerrada');todo.inert=false;fin();return}
   navigator.vibrate?.(12);
   const li=$('li'),ld=$('ld'),ci=$('ci'),cd=$('cd'),nu=$('nu');
@@ -314,7 +339,7 @@ function abrir(){
 /* cierre de golpe: las hojas se azotan y el moño vuelve a quedar puesto */
 function cerrar(){
   if(estado!=='abierta')return;estado='cerrando';calla();suelta();todo.inert=true;R.classList.add('cubierta');
-  const listo=()=>{estado='cerrada';R.classList.add('cerrada');suelta();$('abrir').focus({preventScroll:true})};
+  const listo=()=>{estado='cerrada';cover.classList.remove('abriendo');R.classList.add('cerrada');suelta();$('abrir').focus({preventScroll:true})};
   if(quieto){listo();return}
   A(hi,[{transform:'rotateY(-90deg)'},{transform:'none'}],{duration:300,easing:'cubic-bezier(.5,0,.9,.7)'});
   A(hd,[{transform:'rotateY(90deg)'},{transform:'none'}],{duration:300,easing:'cubic-bezier(.5,0,.9,.7)'});
@@ -346,34 +371,31 @@ $('ropa').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.prev
 
 /* Cuenta regresiva a la hora de Brampton (UTC-5 en enero) */
 const meta=Date.UTC(2027,0,30,21,0,0);
-function cuenta(){const f=meta-Date.now();if(f<=0){$('cuenta').style.display='none';$('tituloSecreto').textContent='¡Sorpresa!';$('textoSecreto').textContent='Gracias por guardar el secreto.';clearInterval(reloj);return}
-const s=Math.floor(f/1000),d=Math.floor(s/86400),z=n=>String(n).padStart(2,'0');$('cd-d').textContent=d;$('cd-dt').textContent=d===1?'día':'días';$('cd-h').textContent=z(Math.floor(s/3600)%24);$('cd-m').textContent=z(Math.floor(s/60)%60);$('cd-s').textContent=z(s%60)}
-const reloj=setInterval(cuenta,1000);cuenta();
+function cuenta(){const f=meta-Date.now();if(f<=0){$('cuenta').style.display='none';$('tituloSecreto').textContent=t().fin;$('textoSecreto').textContent=t().gracias;clearInterval(reloj);return}
+const s=Math.floor(f/1000),d=Math.floor(s/86400),z=n=>String(n).padStart(2,'0');$('cd-d').textContent=d;$('cd-dt').textContent=d===1?t().dia:t().dias;$('cd-h').textContent=z(Math.floor(s/3600)%24);$('cd-m').textContent=z(Math.floor(s/60)%60);$('cd-s').textContent=z(s%60)}
+const reloj=setInterval(cuenta,1000);
 
 /* Promesa = confirmación. Se guarda en Supabase; el teléfono recuerda su respuesta para poder cambiarla */
 const API='https://chkkjwusjlwzrqygvolm.supabase.co/rest/v1/rpc/',LLAVE='sb_publishable_D3wP5_r_636oVxqAHuBEsQ_FACxRUEg';
 const lee=()=>{try{return JSON.parse(localStorage.getItem('shhh'))||{}}catch{return{}}};let mio=lee(),van=1;
 /* link personal: .../shhh/?tia-rosa  ->  Tia Rosa */
-const quien=(()=>{const q=location.search.slice(1).split('&')[0];if(!q||q.includes('='))return'';try{return decodeURIComponent(q).replace(/[-_+]+/g,' ').replace(/[^\p{L}\p{M}\s'.]/gu,'').trim().slice(0,40).replace(/(^|\s)\p{L}/gu,c=>c.toUpperCase())}catch{return''}})();
+const quien=(()=>{const q=location.search.slice(1).split('&')[0];if(!q||q.includes('=')||q==='es'||q==='en')return'';try{return decodeURIComponent(q).replace(/[-_+]+/g,' ').replace(/[^\p{L}\p{M}\s'.]/gu,'').trim().slice(0,40).replace(/(^|\s)\p{L}/gu,c=>c.toUpperCase())}catch{return''}})();
 document.querySelectorAll('.quien').forEach(e=>e.textContent=quien);$('nombre').value=mio.nombre||quien;
 const pon=n=>{van=Math.max(1,Math.min(10,n));$('personas').textContent=van;$('menos').disabled=van<2;$('mas').disabled=van>9};pon(mio.personas||1);
 $('menos').addEventListener('click',()=>pon(van-1));$('mas').addEventListener('click',()=>pon(van+1));
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
 function pinta(){const ya=mio.asiste!==undefined;$('registro').hidden=ya;$('hecho').hidden=!ya;$('secreto').classList.toggle('prometido',ya);if(!ya)return;
-$('hechoT').textContent='¡Prometido!';$('hechoP').textContent=mio.asiste?`${mio.nombre}, tu asistencia está confirmada${mio.personas>1?` para ${mio.personas} personas`:''}. ¡Shhh!`:`${mio.nombre}, gracias por avisar y por guardar el secreto. ¡Shhh!`}
-pinta();
+$('hechoT').textContent=t().hecho;$('hechoP').textContent=mio.asiste?t().si(mio.nombre,mio.personas):t().no(mio.nombre)}
 async function guarda(asiste){const nombre=$('nombre').value.replace(/\s+/g,' ').trim(),f=$('falla');f.textContent='';
-if(nombre.length<2){f.textContent='Escribe tu nombre para confirmar.';$('nombre').focus();return}
+if(nombre.length<2){f.textContent=t().falta;$('nombre').focus();return}
 const id=mio.id||uuid(),bs=[$('prometo'),$('noVoy')];bs.forEach(b=>b.disabled=true);
 try{const r=await fetch(API+'shower_confirmar',{method:'POST',headers:{apikey:LLAVE,'Content-Type':'application/json'},body:JSON.stringify({p_id:id,p_nombre:nombre,p_personas:asiste?van:0,p_asiste:asiste})});if(!r.ok)throw new Error(r.status);
 mio={id,nombre,personas:van,asiste};try{localStorage.setItem('shhh',JSON.stringify(mio))}catch{}pinta();$('hecho').focus({preventScroll:true});navigator.vibrate?.(18);lluvia(26)}
-catch{f.textContent='No se pudo guardar tu respuesta. Revisa tu internet e intenta de nuevo.'}finally{bs.forEach(b=>b.disabled=false)}}
+catch{f.textContent=t().red}finally{bs.forEach(b=>b.disabled=false)}}
 $('registro').addEventListener('focusin',e=>R.classList.toggle('escribe',e.target.id==='nombre'));$('registro').addEventListener('focusout',()=>R.classList.remove('escribe'));
-if(!/(github\.io|^localhost)$/.test(location.hostname))document.querySelector('.nota').textContent='Vista previa: aquí no se guardan respuestas, solo en el link final.';
 $('registro').addEventListener('submit',e=>{e.preventDefault();guarda(true)});$('noVoy').addEventListener('click',()=>guarda(false));
 $('cambia').addEventListener('click',()=>{const{asiste,...r}=mio;mio=r;pinta();$('nombre').focus()});
-/* iPhone y Mac abren el .ics directo; en lo demás, Google Calendar */
-if(!/iPhone|iPad|Macintosh/.test(navigator.userAgent)){const c=$('cal');c.target='_blank';c.rel='noopener';c.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text=%C2%A1Shhh%21%20Sorpresa&dates=20270130T160000/20270130T160000&ctz=America/Toronto&location=45A%20Railroad%20Street%2C%20Floor%204%20-%20Party%20Room%2C%20Brampton%2C%20Ontario%20L6X%201G4'}
+habla(R.lang==='es'?'es':'en');
 
 /* Pétalos */
 const cv=$('petalos'),cx=cv.getContext('2d');let ps=[],W=0,H=0,anda=0,previo=0;

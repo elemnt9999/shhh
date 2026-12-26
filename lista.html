@@ -23,8 +23,9 @@ ul{list-style:none;margin:0 0 44px;padding:0}li{display:flex;align-items:center;
 li span{flex:1;overflow-wrap:anywhere}li small{display:block;font-size:14px;color:#8c5560}li b{font-size:22px;font-weight:400}
 button,.wa{font:600 16px "Playfair Display",Georgia,serif;min-height:46px;border-radius:23px;padding:8px 20px;cursor:pointer;border:1.5px solid var(--hilo);background:#fffaf8;color:var(--fuerte);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .wa{background:var(--fuerte);border-color:var(--fuerte);color:#fff8f5}li button{min-height:44px;padding:4px 14px;font-size:14px;font-weight:400}
-label{display:block;margin-bottom:6px}input{width:100%;min-height:52px;border:1.5px solid #d9a9ae;border-radius:14px;padding:8px 16px;font:400 18px "Playfair Display",Georgia,serif;color:var(--vino);background:#fff}
-.caja{background:#f8dfe0;border-radius:20px;padding:24px 20px}.liga{overflow-wrap:anywhere;margin:14px 0;font-size:16px}.fila{display:flex;flex-wrap:wrap;gap:10px}
+fieldset{border:0;padding:0;margin:16px 0 0}legend{padding:0;margin-bottom:2px}fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0 22px 0 0}fieldset input{accent-color:var(--fuerte);width:20px;height:20px}
+label{display:block;margin-bottom:6px}#inv{width:100%;min-height:52px;border:1.5px solid #d9a9ae;border-radius:14px;padding:8px 16px;font:400 18px "Playfair Display",Georgia,serif;color:var(--vino);background:#fff}
+.caja{background:#f8dfe0;border-radius:20px;padding:24px 20px}#crea{margin-top:14px}#crea:disabled{opacity:.6}#falla{margin:12px 0;color:#a2151f}#falla:empty{display:none}.liga{overflow-wrap:anywhere;margin:18px 0 12px}.liga b{font-size:21px;font-weight:600;color:var(--fuerte)}.fila{display:flex;flex-wrap:wrap;gap:10px}
 :focus-visible{outline:3px solid var(--vino);outline-offset:3px}#aviso{text-align:center;font-size:19px}
 </style>
 </head>
@@ -35,7 +36,8 @@ label{display:block;margin-bottom:6px}input{width:100%;min-height:52px;border:1.
   <div id="todo" hidden>
     <h2>Confirmados</h2><ul id="si"></ul>
     <div id="bloqueNo" hidden><h2>No pueden ir</h2><ul id="no"></ul></div>
-    <div class="caja"><h2>Invitar con link personal</h2><label for="inv">Nombre del invitado</label><input id="inv" maxlength="40" autocomplete="off" placeholder="Tía Rosa"><p class="liga" id="liga"></p><div class="fila"><a class="wa" id="wa" target="_blank" rel="noopener">Mandar por WhatsApp</a><button id="copia" type="button">Copiar link</button></div></div>
+    <div class="caja"><h2>Invitar con link personal</h2><label for="inv">Nombre del invitado</label><input id="inv" maxlength="40" autocomplete="off" placeholder="Tía Rosa"><fieldset><legend>Idioma del mensaje y del link</legend><label><input type="radio" name="idi" value="en" checked>English</label><label><input type="radio" name="idi" value="es">Español</label></fieldset><button class="wa" id="crea" type="button">Crear link corto</button><p id="falla" role="alert"></p>
+    <div id="listo" hidden><p class="liga"><b id="liga"></b></p><div class="fila"><a class="wa" id="wa" target="_blank" rel="noopener">Mandar por WhatsApp</a><button id="copia" type="button">Copiar link</button></div></div><button id="largo" type="button" hidden>Usar el link normal</button></div>
   </div>
 </main>
 <script>
@@ -47,8 +49,17 @@ const q=document.createElement('button');q.type='button';q.textContent='Quitar';
 async function carga(){if(!clave){$('aviso').textContent='A este link le falta su clave. Ábrelo completo, tal como te lo mandaron.';return}
 try{const d=await rpc('shower_lista',{p_clave:clave}),si=d.filter(x=>x.asiste),no=d.filter(x=>!x.asiste);$('t1').textContent=si.reduce((a,x)=>a+x.personas,0);$('t2').textContent=d.length;$('t3').textContent=no.length;$('si').replaceChildren(...si.map(fila));$('no').replaceChildren(...no.map(fila));$('bloqueNo').hidden=!no.length;$('tot').hidden=$('todo').hidden=false;$('aviso').hidden=!!si.length;$('aviso').textContent='Todavía nadie ha confirmado.'}
 catch(e){if($('todo').hidden)$('aviso').textContent=e.codigo==='28000'?'La clave de este link no es correcta.':'No se pudo cargar la lista. Revisa tu internet y vuelve a abrirla.'}}
-const arma=()=>{const n=$('inv').value.replace(/[^\p{L}\p{M}\s'.]/gu,'').trim().replace(/\s+/g,' ').normalize('NFC'),u=BASE+(n?'?'+n.replace(/ /g,'-'):'');$('liga').textContent=u;$('wa').href='https://wa.me/?text='+encodeURIComponent(`¡Shhh! ${n?n+', tienes':'Tienes'} una invitación secreta. Ábrela a solas:\n${u}`);return u};
-$('inv').addEventListener('input',arma);arma();$('copia').onclick=async()=>{try{await navigator.clipboard.writeText(arma());$('copia').textContent='Copiado'}catch{$('copia').textContent='Cópialo a mano'}setTimeout(()=>$('copia').textContent='Copiar link',2000)};
+/* Link corto: is.gd/shhh_tia_rosa. Es el único que se manda; el normal solo aparece si el servicio no responde. */
+const datos=()=>{const n=$('inv').value.replace(/[^\p{L}\p{M}\s'.]/gu,'').trim().replace(/\s+/g,' ').normalize('NFC'),es=document.querySelector('[name=idi]:checked').value==='es',q=[n.replace(/ /g,'-'),es?'es':''].filter(Boolean).join('&'),raiz=n?n.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,''):es?'secreto':'secret';return{n,es,url:encodeURI(BASE+(q?'?'+q:'')),alias:('shhh_'+(raiz||'invita')).slice(0,26).replace(/_$/,'')}};
+const pide=async(f,o)=>(await fetch('https://is.gd/'+f+'?'+new URLSearchParams({format:'json',...o}))).json(),igual=(a,b)=>{const l=x=>{try{x=decodeURI(x)}catch{}return x.replace(/&amp;/g,'&').normalize('NFC')};return l(a)===l(b)};
+async function corto(d){for(let k=1;k<10;k++){const s=k>1?d.alias+'_'+k:d.alias,ya=await pide('forward.php',{shorturl:s});if(ya.url){if(igual(ya.url,d.url))return'https://is.gd/'+s;continue}
+const r=await pide('create.php',{url:d.url,shorturl:s,logstats:0});if(r.shorturl)return r.shorturl;if(r.errorcode!==2)throw new Error(r.errormessage)}throw new Error('sin nombre libre')}
+const muestra=(d,u)=>{$('liga').textContent=decodeURI(u).replace('https://','');$('liga').dataset.u=decodeURI(u);$('wa').href='https://wa.me/?text='+encodeURIComponent((d.es?`¡Shhh! ${d.n?d.n+', tienes':'Tienes'} una invitación secreta. Ábrela a solas:`:`Shhh! ${d.n?d.n+', you':'You'} have a secret invitation. Open it when you're alone:`)+'\n'+decodeURI(u));$('listo').hidden=false;$('largo').hidden=true;$('falla').textContent=''};
+const borra=()=>{$('listo').hidden=$('largo').hidden=true;$('falla').textContent=''};
+$('inv').addEventListener('input',borra);document.querySelectorAll('[name=idi]').forEach(e=>e.addEventListener('change',borra));$('inv').addEventListener('keydown',e=>{if(e.key==='Enter')$('crea').click()});
+$('crea').onclick=async()=>{const d=datos(),b=$('crea');borra();b.disabled=true;b.textContent='Creando…';try{const u=await corto(d);if(datos().url===d.url)muestra(d,u)}catch{$('falla').textContent='El servicio de links cortos no respondió. Intenta otra vez en un minuto.';$('largo').hidden=false}finally{b.disabled=false;b.textContent='Crear link corto'}};
+$('largo').onclick=()=>{const d=datos();muestra(d,d.url)};
+$('copia').onclick=async()=>{try{await navigator.clipboard.writeText($('liga').dataset.u);$('copia').textContent='Copiado'}catch{$('copia').textContent='Cópialo a mano'}setTimeout(()=>$('copia').textContent='Copiar link',2000)};
 carga();setInterval(()=>{if(!document.hidden)carga()},30000);
 }
 </script>
