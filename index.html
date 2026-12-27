@@ -239,7 +239,7 @@ html[lang=en] [data-idioma=en],html[lang=es] [data-idioma=es]{background:var(--f
   <h2 class="man"><span class="w" style="display:inline-block" id="tituloSecreto"><span lang="en">Keep the secret</span><span lang="es">Guarda el secreto</span></span></h2>
   <p id="textoSecreto"><span lang="en">Evelyn has no idea. Help us keep it that way:</span><span lang="es">Evelyn no sabe nada. Ayúdanos a que siga así:</span></p>
   <div class="cuenta" id="cuenta" role="timer" aria-live="off"><div class="dd"><b id="cd-d">–</b><span id="cd-dt">days</span></div><div><b id="cd-h">–</b><span lang="en">hours</span><span lang="es">horas</span></div><div><b id="cd-m">–</b>min</div><div><b id="cd-s">–</b><span lang="en">sec</span><span lang="es">seg</span></div></div>
-  <div class="candado" aria-hidden="true"><img class="ar" src="img/arco.webp" alt=""><img class="cu" src="img/candado.webp" alt=""></div>
+  <div class="promesa" id="promesa"><div class="candado" aria-hidden="true"><img class="ar" src="img/arco.webp" alt=""><img class="cu" src="img/candado.webp" alt=""></div>
   <div class="libro">
     <form id="registro" novalidate>
       <h3><span lang="en">By promising to keep the secret, you confirm you're coming</span><span lang="es">Al prometer que guardas el secreto, confirmas tu asistencia</span></h3>
@@ -252,7 +252,7 @@ html[lang=en] [data-idioma=en],html[lang=es] [data-idioma=es]{background:var(--f
       <p class="nota"><span lang="en">Only the hosts can see your reply.</span><span lang="es">Tu respuesta solo la ven los organizadores.</span></p>
     </form>
     <div id="hecho" hidden tabindex="-1"><p class="man" id="hechoT"></p><p id="hechoP"></p><button class="liga" type="button" id="cambia"><span lang="en">Change my answer</span><span lang="es">Cambiar mi respuesta</span></button></div>
-  </div>
+  </div></div>
 </section>
 
 <!-- 5. FIRMA -->
@@ -283,6 +283,15 @@ html[lang=en] [data-idioma=en],html[lang=es] [data-idioma=es]{background:var(--f
 .boton{min-height:42px;padding:7px 20px;font-size:15px}.libro .boton{width:auto;min-height:44px;padding:8px 26px;font-size:15.5px}.liga{font-size:15px}.van button{width:40px;height:40px;font-size:21px}
 .firma{padding-bottom:calc(var(--e) + 76px)}.firma img{bottom:56px}.firma::after{height:56px}}
 #musica .no{display:block}#musica[aria-pressed=true] .no{display:none}#musica[aria-pressed=true]{background:var(--fuerte);color:#fff3ef;border-color:var(--fuerte)}
+/* topes: cada deslizada se detiene en el bloque siguiente */
+.promesa{display:flow-root}
+@supports (overflow:clip){.datos{overflow:clip}
+@media (pointer:coarse){html{scroll-snap-type:y mandatory}html.libre{scroll-snap-type:none}
+.hero,.nina,.secreto,.promesa,.firma{scroll-snap-align:start;scroll-snap-stop:always}
+.datos .col{scroll-snap-align:center;scroll-snap-stop:always;scroll-margin-bottom:44px}
+html .suelto.suelto{scroll-snap-align:none}}
+@media (pointer:coarse) and (min-width:960px){.datos{scroll-snap-align:start;scroll-snap-stop:always}.datos .col{scroll-snap-align:none}}}
+@media (max-width:959px){.torre{width:clamp(136px,calc((100svh - 270px)*.384),min(68vw,264px))}}
 </style>
 <canvas id="petalos" aria-hidden="true"></canvas>
 <div class="barra"><button id="musica" aria-pressed="false" data-a="musica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="no" d="M3 3l18 18"/></svg></button><button id="viene"><span lang="en">Evelyn's coming!</span><span lang="es">¡Viene Evelyn!</span></button><button id="otro"><span lang="en">ES</span><span lang="es">EN</span></button></div>
@@ -394,6 +403,22 @@ const id=mio.id||uuid(),bs=[$('prometo'),$('noVoy')];bs.forEach(b=>b.disabled=tr
 try{const r=await fetch(API+'shower_confirmar',{method:'POST',headers:{apikey:LLAVE,'Content-Type':'application/json'},body:JSON.stringify({p_id:id,p_nombre:nombre,p_personas:asiste?van:0,p_asiste:asiste})});if(!r.ok)throw new Error(r.status);
 mio={id,nombre,personas:van,asiste};try{localStorage.setItem('shhh',JSON.stringify(mio))}catch{}pinta();$('hecho').focus({preventScroll:true});navigator.vibrate?.(18);lluvia(26)}
 catch{f.textContent=t().red}finally{bs.forEach(b=>b.disabled=false)}}
+/* topes: sin imán mientras se llena el formulario; con ruedita o trackpad, un impulso no pasa del bloque siguiente */
+$('registro').addEventListener('focusin',()=>R.classList.add('libre'));
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#promesa'))R.classList.remove('libre')},{passive:true});
+/* deslizada corta: si ya asomó el bloque vecino, se suelta el actual para que avance en vez de regresar */
+if(matchMedia('(pointer:coarse)').matches){let y0=0,mios=[],reloj=0;const vuelve=()=>{clearTimeout(reloj);document.querySelectorAll('.suelto').forEach(e=>e.classList.remove('suelto'))};
+addEventListener('touchstart',e=>{vuelve();if(e.touches.length>1){mios=[];return}y0=scrollY;const c=innerHeight/2;mios=[...document.querySelectorAll('.hero,.nina,.col,.secreto,.promesa,.firma')].filter(b=>{const r=b.getBoundingClientRect();return r.top<c&&r.bottom>c}).map(b=>{const r=b.getBoundingClientRect();return[b,r.top>-innerHeight*.2,r.bottom<innerHeight*1.2]})},{passive:true});
+addEventListener('touchmove',()=>{const m=scrollY-y0,H=innerHeight;mios.forEach(([b,ini,fin])=>{const r=b.getBoundingClientRect();b.classList.toggle('suelto',Math.abs(m)>H*.1&&(m>0?fin&&r.bottom<H*.88:ini&&r.top>H*.12))})},{passive:true});
+addEventListener('touchend',()=>{clearTimeout(reloj);reloj=setTimeout(vuelve,1500)},{passive:true});addEventListener('touchcancel',()=>{clearTimeout(reloj);reloj=setTimeout(vuelve,1500)},{passive:true})}
+{let ult=0,pos=0,tope=0,dir=0,llego=0;
+const topes=()=>[...document.querySelectorAll(innerWidth<960?'.hero,.nina,.datos .col,.secreto,.promesa,.firma':'.hero,.nina,.datos,.secreto,.promesa,.firma')].map(e=>{const r=e.getBoundingClientRect(),y=r.top+scrollY;return Math.round(e.classList.contains('col')?y-Math.max(0,(innerHeight-r.height)/2):y)});
+addEventListener('wheel',e=>{if(e.ctrlKey||!e.deltaY||estado==='cerrada')return;
+const t=performance.now(),s=Math.sign(e.deltaY),d=e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?innerHeight:1);
+if(t-ult>160||s!==dir||(llego&&t-llego>900)){dir=s;pos=scrollY;llego=0;const l=topes();tope=s>0?Math.min(...l.filter(y=>y>pos+4),1e9):Math.max(...l.filter(y=>y<pos-4),0)}
+ult=t;pos+=d;
+if(llego){e.preventDefault();return}
+if(s>0?pos>=tope:pos<=tope){e.preventDefault();llego=t;scrollTo({top:tope,behavior:quieto?'auto':'smooth'})}},{passive:false})}
 $('registro').addEventListener('focusin',e=>R.classList.toggle('escribe',e.target.id==='nombre'));$('registro').addEventListener('focusout',()=>R.classList.remove('escribe'));
 $('registro').addEventListener('submit',e=>{e.preventDefault();guarda(true)});$('noVoy').addEventListener('click',()=>guarda(false));
 $('cambia').addEventListener('click',()=>{const{asiste,...r}=mio;mio=r;pinta();$('nombre').focus()});
